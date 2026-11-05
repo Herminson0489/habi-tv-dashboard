@@ -1,0 +1,1850 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#171b18">
+<title>HABI TV | Panel de rendimiento</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --background: #171b18;
+    --surface: #202722;
+    --surface-light: #29342c;
+    --border: rgba(255,255,255,.09);
+    --text: #f5f2e9;
+    --muted: #a5afa5;
+    --accent: #d99d57;
+    --accent-light: #f0ca8c;
+    --success: #9bc49b;
+    --danger: #d77d6b;
+    --shadow: 0 15px 45px rgba(0,0,0,.22);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    background:
+        radial-gradient(ellipse at 10% 0%, rgba(145,91,40,.20), transparent 35%),
+        radial-gradient(ellipse at 95% 15%, rgba(80,112,78,.14), transparent 35%),
+        var(--background);
+    transition: background 1s ease;
+    overflow-x: hidden;
+}
+
+/* =========================
+   TEMA NAVIDEÑO
+========================= */
+
+body.christmas {
+    --background: #101b19;
+    --surface: #192a25;
+    --surface-light: #243b30;
+    --accent: #d9b66d;
+    --accent-light: #f5dda0;
+    --success: #96c69e;
+    --danger: #d77970;
+
+    background:
+        radial-gradient(ellipse at 10% 0%, rgba(166,39,49,.24), transparent 35%),
+        radial-gradient(ellipse at 95% 15%, rgba(185,143,62,.19), transparent 35%),
+        var(--background);
+}
+
+body.transition {
+    --accent: #c99b66;
+    --accent-light: #e7c995;
+}
+
+/* =========================
+   BARRA SUPERIOR
+========================= */
+
+.topbar {
+    height: 78px;
+    padding: 0 4%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    background: rgba(15,21,17,.85);
+    backdrop-filter: blur(15px);
+    position: relative;
+    z-index: 10;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.brand-icon {
+    width: 45px;
+    height: 45px;
+    display: grid;
+    place-items: center;
+    border-radius: 15px;
+    font-size: 24px;
+    color: #211c13;
+    background: linear-gradient(145deg,var(--accent-light),var(--accent));
+    box-shadow: 0 5px 20px rgba(0,0,0,.25);
+}
+
+.brand-name {
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: .18em;
+}
+
+.brand-sub {
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    margin-top: 4px;
+}
+
+.top-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.season-chip {
+    padding: 9px 14px;
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    color: var(--accent-light);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .05em;
+}
+
+.updated {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.refresh-button {
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 10px 15px;
+    color: var(--text);
+    background: rgba(255,255,255,.06);
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.refresh-button:hover {
+    background: var(--accent);
+    color: #1b1b16;
+}
+
+.refresh-button:disabled {
+    opacity: .5;
+    cursor: wait;
+}
+
+/* =========================
+   CONTENEDOR
+========================= */
+
+main {
+    width: min(1500px,94%);
+    margin: auto;
+    padding: 32px 0;
+}
+
+/* =========================
+   HERO PRINCIPAL
+========================= */
+
+.hero {
+    min-height: 290px;
+    padding: 45px;
+    border-radius: 27px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(110deg,#302b23,#413426 55%,#26352b);
+    border: 1px solid rgba(255,255,255,.10);
+    box-shadow: var(--shadow);
+    transition: background 1s ease;
+}
+
+body.christmas .hero {
+    background: linear-gradient(110deg,#263b32,#1c3028 55%,#49272c);
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    right: 5%;
+    top: -150px;
+    border-radius: 50%;
+    background: radial-gradient(circle,rgba(240,202,140,.13),transparent 70%);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 650px;
+}
+
+.eyebrow {
+    color: var(--accent-light);
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .2em;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display',serif;
+    font-size: clamp(40px,5vw,68px);
+    line-height: 1.04;
+    margin: 17px 0;
+    letter-spacing: -.04em;
+}
+
+.hero p {
+    max-width: 570px;
+    color: #d2d0c7;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.hero-art {
+    position: absolute;
+    right: 7%;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1;
+    font-size: clamp(110px,16vw,205px);
+    filter: drop-shadow(0 20px 20px rgba(0,0,0,.25));
+    user-select: none;
+}
+
+.hero-art span {
+    display: inline-block;
+    animation: floating 5s ease-in-out infinite;
+}
+
+.hero-art span:nth-child(2) {
+    font-size: .55em;
+    animation-delay: -2s;
+}
+
+.hero-art span:nth-child(3) {
+    font-size: .4em;
+    animation-delay: -3s;
+}
+
+@keyframes floating {
+    50% {
+        transform: translateY(-13px) rotate(5deg);
+    }
+}
+
+.season-progress {
+    margin-top: 25px;
+    max-width: 370px;
+}
+
+.season-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    margin-bottom: 9px;
+}
+
+.season-track {
+    height: 5px;
+    border-radius: 20px;
+    background: rgba(255,255,255,.20);
+    overflow: hidden;
+}
+
+.season-fill {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg,var(--accent),var(--accent-light));
+    transition: width .8s ease;
+}
+
+/* =========================
+   TITULOS DE SECCION
+========================= */
+
+.section-heading {
+    margin: 30px 2px 15px;
+}
+
+.section-heading h2 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.section-heading p {
+    margin: 5px 0 0;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+/* =========================
+   INDICADORES
+========================= */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 16px;
+}
+
+.stat-card {
+    padding: 22px;
+    min-height: 155px;
+    border-radius: 20px;
+    background: linear-gradient(145deg,var(--surface-light),var(--surface));
+    border: 1px solid var(--border);
+    box-shadow: 0 10px 30px rgba(0,0,0,.15);
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-card::after {
+    content: "";
+    position: absolute;
+    width: 110px;
+    height: 110px;
+    right: -35px;
+    top: -45px;
+    background: var(--accent);
+    opacity: .07;
+    border-radius: 50%;
+}
+
+.stat-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+}
+
+.stat-icon {
+    font-size: 23px;
+}
+
+.stat-value {
+    font-size: clamp(30px,3.5vw,43px);
+    font-weight: 800;
+    margin: 14px 0 10px;
+    letter-spacing: -.04em;
+    font-variant-numeric: tabular-nums;
+}
+
+.stat-footer {
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.stat-footer strong {
+    color: var(--accent-light);
+}
+
+/* =========================
+   TABLA DE AGENTES
+========================= */
+
+.panel {
+    margin-top: 24px;
+    border-radius: 22px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 23px 25px 18px;
+    gap: 15px;
+}
+
+.panel-title {
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.panel-subtitle {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+.agent-count {
+    color: var(--accent-light);
+    font-size: 11px;
+    font-weight: 800;
+    padding: 8px 12px;
+    border-radius: 9px;
+    background: rgba(255,255,255,.06);
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 0 25px 18px;
+}
+
+.filters input,
+.filters select {
+    height: 40px;
+    padding: 0 12px;
+    border-radius: 10px;
+    color: var(--text);
+    background: #131a15;
+    border: 1px solid var(--border);
+    outline: none;
+    font-size: 12px;
+}
+
+.filters input {
+    flex: 1;
+    min-width: 180px;
+}
+
+.filters select {
+    min-width: 145px;
+}
+
+.filters input:focus,
+.filters select:focus {
+    border-color: var(--accent);
+}
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border-top: 1px solid var(--border);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 760px;
+}
+
+thead {
+    background: rgba(255,255,255,.035);
+}
+
+th {
+    padding: 14px 17px;
+    text-align: left;
+    font-size: 9px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    white-space: nowrap;
+}
+
+td {
+    padding: 15px 17px;
+    border-top: 1px solid rgba(255,255,255,.055);
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+tbody tr:hover {
+    background: rgba(255,255,255,.045);
+}
+
+.right {
+    text-align: right;
+}
+
+.skill-badge {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 7px;
+    background: rgba(217,157,87,.16);
+    color: #edc487;
+    font-size: 9px;
+    font-weight: 800;
+}
+
+.skill-badge.scraping {
+    background: rgba(130,180,140,.16);
+    color: #a8d0ad;
+}
+
+.attendance {
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.attendance.yes {
+    color: var(--success);
+}
+
+.attendance.no {
+    color: var(--danger);
+}
+
+.progress-cell {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 9px;
+}
+
+.progress-track {
+    width: 75px;
+    height: 6px;
+    background: rgba(255,255,255,.12);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--success);
+    border-radius: 10px;
+}
+
+.progress-fill.mid {
+    background: var(--accent);
+}
+
+.progress-fill.low {
+    background: var(--danger);
+}
+
+.progress-label {
+    min-width: 36px;
+    text-align: right;
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.empty {
+    padding: 30px !important;
+    text-align: center;
+    color: var(--muted);
+}
+
+.statusbar {
+    padding: 13px 24px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.status {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--success);
+    box-shadow: 0 0 9px var(--success);
+}
+
+.dot.error {
+    background: var(--danger);
+    box-shadow: 0 0 9px var(--danger);
+}
+
+/* =========================
+   DECORACION ESTACIONAL
+========================= */
+
+.decor {
+    position: fixed;
+    top: -30px;
+    left: var(--x);
+    z-index: 3;
+    pointer-events: none;
+    font-size: var(--size);
+    opacity: .65;
+    animation: falling var(--duration) linear var(--delay) infinite;
+}
+
+@keyframes falling {
+    to {
+        transform: translate(65px,110vh) rotate(520deg);
+    }
+}
+
+/* Luces navideñas */
+
+.christmas-lights {
+    display: none;
+    position: fixed;
+    z-index: 15;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 18px;
+    pointer-events: none;
+}
+
+body.christmas .christmas-lights {
+    display: block;
+    background:
+      radial-gradient(circle at 5% 8px,#e7bd65 0 4px,transparent 5px),
+      radial-gradient(circle at 15% 8px,#d95e59 0 4px,transparent 5px),
+      radial-gradient(circle at 25% 8px,#80b98a 0 4px,transparent 5px),
+      radial-gradient(circle at 35% 8px,#e7bd65 0 4px,transparent 5px),
+      radial-gradient(circle at 45% 8px,#d95e59 0 4px,transparent 5px),
+      radial-gradient(circle at 55% 8px,#80b98a 0 4px,transparent 5px),
+      radial-gradient(circle at 65% 8px,#e7bd65 0 4px,transparent 5px),
+      radial-gradient(circle at 75% 8px,#d95e59 0 4px,transparent 5px),
+      radial-gradient(circle at 85% 8px,#80b98a 0 4px,transparent 5px),
+      radial-gradient(circle at 95% 8px,#e7bd65 0 4px,transparent 5px);
+}
+
+/* =========================
+   PIE DE PAGINA
+========================= */
+
+footer {
+    padding: 22px 3px 0;
+    display: flex;
+    justify-content: space-between;
+    color: #899187;
+    font-size: 10px;
+    letter-spacing: .06em;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:760px) {
+    .topbar {
+        height: 67px;
+        padding: 0 14px;
+    }
+
+    .updated,
+    .season-chip {
+        display: none;
+    }
+
+    main {
+        width: 92%;
+        padding-top: 18px;
+    }
+
+    .hero {
+        min-height: 300px;
+        padding: 25px;
+        align-items: flex-start;
+    }
+
+    .hero-art {
+        top: 75%;
+        right: 4%;
+        opacity: .35;
+    }
+
+    .hero-content {
+        max-width: 100%;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .stat-card {
+        min-height: 125px;
+    }
+
+    .filters {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    .panel-header {
+        padding: 18px;
+    }
+
+    .statusbar {
+        padding: 13px 18px;
+    }
+
+    footer {
+        flex-direction: column;
+        gap: 8px;
+    }
+}
+
+@media(min-width:1200px) {
+    main {
+        padding-top: 38px;
+    }
+
+    .hero {
+        min-height: 315px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="christmas-lights"></div>
+
+<header class="topbar">
+
+    <div class="brand">
+        <div class="brand-icon" id="brand-icon">🍁</div>
+
+        <div>
+            <div class="brand-name">HABI TV</div>
+            <div class="brand-sub">Centro de rendimiento · Equipo</div>
+        </div>
+    </div>
+
+    <div class="top-actions">
+
+        <span class="season-chip" id="season-chip">
+            NOVIEMBRE · TEMPORADA DE OTOÑO
+        </span>
+
+        <span class="updated" id="updated">
+            Preparando conexión...
+        </span>
+
+        <button class="refresh-button" id="refresh">
+            ↻ Actualizar datos
+        </button>
+
+    </div>
+
+</header>
+
+
+<main>
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <div class="eyebrow" id="eyebrow">
+                NOVIEMBRE · TIEMPO DE COSECHA
+            </div>
+
+            <h1 id="headline">
+                Cada esfuerzo<br>deja huella.
+            </h1>
+
+            <p id="description">
+                Un equipo, muchas metas y cada avance cuenta.
+                Sigue el rendimiento del día y prepárate para
+                cerrar el año con toda la energía.
+            </p>
+
+            <div class="season-progress">
+
+                <div class="season-label">
+                    <span id="season-caption">El camino hacia Navidad</span>
+                    <strong id="season-percent">0%</strong>
+                </div>
+
+                <div class="season-track">
+                    <div class="season-fill" id="season-fill"></div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="hero-art" id="hero-art">
+            <span>🍁</span>
+            <span>🍂</span>
+            <span>🌰</span>
+        </div>
+
+    </section>
+
+
+    <!-- INDICADORES -->
+
+    <div class="section-heading">
+        <h2>Resumen del equipo</h2>
+        <p>Indicadores generales de cumplimiento</p>
+    </div>
+
+
+    <section class="stats">
+
+        <article class="stat-card">
+
+            <div class="stat-header">
+                <span>Completadas</span>
+                <span class="stat-icon" id="icon-completed">🍎</span>
+            </div>
+
+            <div class="stat-value" id="stat-completed">—</div>
+
+            <div class="stat-footer">
+                <span>Avance frente a la meta</span>
+                <strong id="stat-progress-label">—</strong>
+            </div>
+
+        </article>
+
+
+        <article class="stat-card">
+
+            <div class="stat-header">
+                <span>Meta del equipo</span>
+                <span class="stat-icon" id="icon-goal">🌾</span>
+            </div>
+
+            <div class="stat-value" id="stat-goal">—</div>
+
+            <div class="stat-footer">
+                <span>Objetivo del periodo</span>
+                <strong>META</strong>
+            </div>
+
+        </article>
+
+
+        <article class="stat-card">
+
+            <div class="stat-header">
+                <span>Pendientes</span>
+                <span class="stat-icon" id="icon-pending">🍃</span>
+            </div>
+
+            <div class="stat-value" id="stat-pending">—</div>
+
+            <div class="stat-footer">
+                <span>Para alcanzar la meta</span>
+                <strong>POR LOGRAR</strong>
+            </div>
+
+        </article>
+
+    </section>
+
+
+    <!-- TABLA -->
+
+    <section class="panel">
+
+        <div class="panel-header">
+
+            <div>
+                <div class="panel-title">Desempeño por agente</div>
+
+                <div class="panel-subtitle" id="agent-date">
+                    Esperando información de Google Sheets
+                </div>
+            </div>
+
+            <span class="agent-count" id="agent-count">
+                0 agentes
+            </span>
+
+        </div>
+
+
+        <!-- FILTROS -->
+
+        <div class="filters">
+
+            <input
+                type="search"
+                id="search"
+                placeholder="Buscar por nombre o skill..."
+                aria-label="Buscar agentes"
+            >
+
+            <select id="skill">
+                <option value="all">Todos los skills</option>
+                <option value="FRONT">FRONT</option>
+                <option value="SCRAPING">SCRAPING</option>
+            </select>
+
+            <select id="attendance">
+                <option value="all">Toda la asistencia</option>
+                <option value="SI">Asistencia: sí</option>
+                <option value="NO">Asistencia: no</option>
+            </select>
+
+        </div>
+
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Skill</th>
+                        <th>Agente</th>
+                        <th class="right">Asistencia</th>
+                        <th class="right">Completadas</th>
+                        <th class="right">Meta</th>
+                        <th class="right">Faltan</th>
+                        <th class="right">Avance</th>
+                    </tr>
+                </thead>
+
+                <tbody id="agent-tbody">
+
+                    <tr>
+                        <td colspan="7" class="empty">
+                            Conectando con Google Sheets...
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <div class="statusbar">
+
+            <span class="status" id="connection">
+                <i class="dot"></i>
+                Conectando con Google Sheets
+            </span>
+
+            <span>
+                Actualización automática cada 5 minutos
+            </span>
+
+        </div>
+
+    </section>
+
+
+    <footer>
+
+        <span id="footer-season">HABI TV · NOVIEMBRE</span>
+
+        <span>Datos sincronizados desde Google Sheets</span>
+
+    </footer>
+
+</main>
+
+
+<script>
+
+(() => {
+
+"use strict";
+
+/* =========================================
+   CONFIGURACIÓN GOOGLE SHEETS
+========================================= */
+
+const API_URL =
+"https://script.google.com/macros/s/AKfycbzSXu4ygecMtbd6jkqa5J2aa4WWohC-c5zbdDXjfWUebLNx4H8TDt0D1T2p9V0Fz3ygbw/exec";
+
+const REFRESH_MS = 5 * 60 * 1000;
+
+
+/* =========================================
+   VARIABLES
+========================================= */
+
+const $ = id => document.getElementById(id);
+
+let agents = [];
+let loading = false;
+let lastSuccess = null;
+
+
+/* =========================================
+   FUNCIONES DE DATOS
+========================================= */
+
+function clean(value) {
+
+    if (value === null || value === undefined) {
+        return "";
+    }
+
+    return String(value).trim();
+
+}
+
+
+function number(value) {
+
+    if (typeof value === "number") {
+        return Number.isFinite(value) ? value : 0;
+    }
+
+    let result = clean(value)
+        .replace(/\s/g, "")
+        .replace(/%/g, "");
+
+    if (!result) return 0;
+
+    if (result.includes(",") && result.includes(".")) {
+
+        if (result.lastIndexOf(",") > result.lastIndexOf(".")) {
+            result = result.replace(/\./g, "").replace(",", ".");
+        } else {
+            result = result.replace(/,/g, "");
+        }
+
+    } else if (result.includes(",")) {
+
+        result = result.replace(",", ".");
+
+    }
+
+    const parsed = Number(result);
+
+    return Number.isFinite(parsed) ? parsed : 0;
+
+}
+
+
+function percentage(value) {
+
+    let result = number(value);
+
+    if (result > 0 && result <= 1) {
+        result *= 100;
+    }
+
+    return Math.max(0, Math.min(100, result));
+
+}
+
+
+function formatNumber(value) {
+
+    return Math.round(number(value))
+        .toLocaleString("es-CO");
+
+}
+
+
+/* =========================================
+   TEMPORADA NOVIEMBRE / NAVIDAD
+========================================= */
+
+function getSeason() {
+
+    /*
+       Para probar manualmente:
+       ?previewDay=1
+       ?previewDay=10
+       ?previewDay=20
+       ?previewDay=30
+    */
+
+    const preview =
+        new URLSearchParams(location.search).get("previewDay");
+
+    if (preview && /^\d{1,2}$/.test(preview)) {
+
+        const day = Math.max(1, Math.min(30, Number(preview)));
+
+        return {
+            day,
+            progress: (day - 1) / 29
+        };
+
+    }
+
+    const now = new Date();
+
+    const month = now.getMonth();
+
+    if (month === 10) {
+
+        return {
+            day: now.getDate(),
+            progress: (now.getDate() - 1) / 29
+        };
+
+    }
+
+    if (month === 11) {
+
+        return {
+            day: now.getDate(),
+            progress: 1
+        };
+
+    }
+
+    return {
+        day: now.getDate(),
+        progress: 0
+    };
+
+}
+
+
+function updateSeason() {
+
+    const progress = getSeason().progress;
+
+    const christmas = progress >= 0.999;
+    const transition = progress >= 0.48 && !christmas;
+
+    document.body.classList.toggle("christmas", christmas);
+
+    document.body.classList.toggle("transition", transition);
+
+
+    if (progress < 0.35) {
+
+        $("brand-icon").textContent = "🍁";
+
+        $("season-chip").textContent =
+            "NOVIEMBRE · TEMPORADA DE OTOÑO";
+
+        $("eyebrow").textContent =
+            "NOVIEMBRE · TIEMPO DE COSECHA";
+
+        $("headline").innerHTML =
+            "Cada esfuerzo<br>deja huella.";
+
+        $("description").textContent =
+            "Un equipo, muchas metas y cada avance cuenta. " +
+            "Sigue el rendimiento del día y prepárate para " +
+            "cerrar el año con toda la energía.";
+
+        $("hero-art").innerHTML =
+            "<span>🍁</span><span>🍂</span><span>🌰</span>";
+
+    } else if (progress < 0.7) {
+
+        $("brand-icon").textContent = "🍂";
+
+        $("season-chip").textContent =
+            "NOVIEMBRE · TRANSICIÓN NAVIDEÑA";
+
+        $("eyebrow").textContent =
+            "NOVIEMBRE · LA MAGIA SE ACERCA";
+
+        $("headline").innerHTML =
+            "El esfuerzo de hoy<br>crea grandes logros.";
+
+        $("description").textContent =
+            "El otoño empieza a dar paso a la Navidad. " +
+            "Seguimos sumando resultados, reconociendo " +
+            "el esfuerzo y preparando un gran cierre de año.";
+
+        $("hero-art").innerHTML =
+            "<span>🍂</span><span>🎄</span><span>✨</span>";
+
+    } else if (!christmas) {
+
+        $("brand-icon").textContent = "🎄";
+
+        $("season-chip").textContent =
+            "NOVIEMBRE · NAVIDAD SE ACERCA";
+
+        $("eyebrow").textContent =
+            "NOVIEMBRE · CUENTA REGRESIVA";
+
+        $("headline").innerHTML =
+            "Cerramos el año<br>con nuevos logros.";
+
+        $("description").textContent =
+            "La Navidad está cada vez más cerca. " +
+            "Es momento de reconocer el trabajo del equipo " +
+            "y celebrar cada objetivo alcanzado.";
+
+        $("hero-art").innerHTML =
+            "<span>🎄</span><span>🎁</span><span>⭐</span>";
+
+    } else {
+
+        $("brand-icon").textContent = "🎄";
+
+        $("season-chip").textContent =
+            "DICIEMBRE · TEMPORADA NAVIDEÑA";
+
+        $("eyebrow").textContent =
+            "DICIEMBRE · TIEMPO DE CELEBRAR";
+
+        $("headline").innerHTML =
+            "La magia de<br>cumplir metas.";
+
+        $("description").textContent =
+            "Celebramos lo conseguido y compartimos " +
+            "la energía de un equipo que hace que " +
+            "las metas sucedan.";
+
+        $("hero-art").innerHTML =
+            "<span>🎄</span><span>🎁</span><span>⭐</span>";
+
+    }
+
+
+    $("season-caption").textContent =
+        christmas ? "¡Llegó la Navidad!" : "El camino hacia Navidad";
+
+    $("season-percent").textContent =
+        Math.round(progress * 100) + "%";
+
+    $("season-fill").style.width =
+        (progress * 100) + "%";
+
+
+    $("icon-completed").textContent =
+        christmas ? "🎁" : "🍎";
+
+    $("icon-goal").textContent =
+        christmas ? "⭐" : "🌾";
+
+    $("icon-pending").textContent =
+        christmas ? "❄️" : "🍃";
+
+
+    $("footer-season").textContent =
+        christmas ? "HABI TV · FELICES FIESTAS" : "HABI TV · NOVIEMBRE";
+
+
+    createSeasonDecorations(christmas);
+
+}
+
+
+/* =========================================
+   ELEMENTOS DECORATIVOS
+========================================= */
+
+function createSeasonDecorations(christmas) {
+
+    document.querySelectorAll(".decor").forEach(el => el.remove());
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        return;
+    }
+
+    const symbols = christmas
+        ? ["❄", "✦", "❄"]
+        : ["🍂", "🍁", "✦"];
+
+    for (let i = 0; i < 14; i++) {
+
+        const element = document.createElement("span");
+
+        element.className = "decor";
+
+        element.textContent = symbols[i % symbols.length];
+
+        element.style.setProperty(
+            "--x",
+            Math.random() * 100 + "vw"
+        );
+
+        element.style.setProperty(
+            "--size",
+            10 + Math.random() * 13 + "px"
+        );
+
+        element.style.setProperty(
+            "--duration",
+            13 + Math.random() * 18 + "s"
+        );
+
+        element.style.setProperty(
+            "--delay",
+            -Math.random() * 25 + "s"
+        );
+
+        document.body.appendChild(element);
+
+    }
+
+}
+
+
+/* =========================================
+   CONSTRUCCIÓN SEGURA DE TABLA
+========================================= */
+
+function addCell(row, value, className = "") {
+
+    const cell = document.createElement("td");
+
+    cell.textContent = value;
+
+    if (className) {
+        cell.className = className;
+    }
+
+    row.appendChild(cell);
+
+    return cell;
+
+}
+
+
+/* =========================================
+   LECTURA DE TOTALES
+========================================= */
+
+function getTotals(rows) {
+
+    let index = -1;
+
+    for (let i = 0; i < rows.length; i++) {
+
+        if (
+            (rows[i] || []).some(
+                value => clean(value).toUpperCase() === "LLEVAMOS"
+            )
+        ) {
+
+            index = i;
+            break;
+
+        }
+
+    }
+
+    if (index < 0 || !rows[index + 1]) {
+        return null;
+    }
+
+    const row = rows[index + 1];
+
+    return {
+        completed: row[0],
+        goal: row[1],
+        pending: row[2]
+    };
+
+}
+
+
+/* =========================================
+   ACTUALIZAR INDICADORES
+========================================= */
+
+function renderTotals(data) {
+
+    $("stat-completed").textContent =
+        formatNumber(data.completed);
+
+    $("stat-goal").textContent =
+        formatNumber(data.goal);
+
+    $("stat-pending").textContent =
+        formatNumber(data.pending);
+
+    const goal = number(data.goal);
+
+    const progress = goal > 0
+        ? Math.min(100, number(data.completed) / goal * 100)
+        : 0;
+
+    $("stat-progress-label").textContent =
+        Math.round(progress) + "%";
+
+}
+
+
+/* =========================================
+   FILTRAR Y MOSTRAR AGENTES
+========================================= */
+
+function renderAgents() {
+
+    const query = $("search").value
+        .trim()
+        .toLocaleLowerCase("es");
+
+    const selectedSkill = $("skill").value;
+
+    const selectedAttendance = $("attendance").value;
+
+
+    const filtered = agents.filter(agent => {
+
+        const matchesSearch =
+            !query ||
+            (agent.agent + " " + agent.skill)
+                .toLocaleLowerCase("es")
+                .includes(query);
+
+        const matchesSkill =
+            selectedSkill === "all" ||
+            agent.skill.toUpperCase() === selectedSkill;
+
+        const matchesAttendance =
+            selectedAttendance === "all" ||
+            agent.attendance.toUpperCase() === selectedAttendance;
+
+        return matchesSearch && matchesSkill && matchesAttendance;
+
+    });
+
+
+    $("agent-count").textContent =
+        filtered.length +
+        (filtered.length === 1 ? " agente" : " agentes");
+
+
+    const body = $("agent-tbody");
+
+    body.replaceChildren();
+
+
+    if (!filtered.length) {
+
+        const row = document.createElement("tr");
+
+        const cell = addCell(
+            row,
+            agents.length
+                ? "No hay agentes que coincidan con los filtros."
+                : "Los datos de agentes aparecerán aquí al conectar la hoja."
+        );
+
+        cell.colSpan = 7;
+
+        cell.className = "empty";
+
+        body.appendChild(row);
+
+        return;
+
+    }
+
+
+    filtered.forEach(agent => {
+
+        const row = document.createElement("tr");
+
+
+        // Skill
+
+        const skillCell = addCell(row, "");
+
+        const skillBadge = document.createElement("span");
+
+        skillBadge.className =
+            "skill-badge" +
+            (agent.skill.toUpperCase() === "SCRAPING"
+                ? " scraping"
+                : "");
+
+        skillBadge.textContent = agent.skill || "—";
+
+        skillCell.appendChild(skillBadge);
+
+
+        // Agente
+
+        addCell(row, agent.agent || "—");
+
+
+        // Asistencia
+
+        const attendanceCell = addCell(row, "", "right");
+
+        const present = agent.attendance.toUpperCase() === "SI";
+
+        const attendanceBadge = document.createElement("span");
+
+        attendanceBadge.className =
+            "attendance " + (present ? "yes" : "no");
+
+        attendanceBadge.textContent =
+            (present ? "● " : "○ ") + (agent.attendance || "—");
+
+        attendanceCell.appendChild(attendanceBadge);
+
+
+        // Indicadores
+
+        addCell(row, formatNumber(agent.completed), "right");
+
+        addCell(row, formatNumber(agent.goal), "right");
+
+        addCell(row, formatNumber(agent.pending), "right");
+
+
+        // Porcentaje
+
+        const value = percentage(agent.pct);
+
+        const kind =
+            value >= 90 ? "" :
+            value >= 65 ? "mid" : "low";
+
+        const progressCell = addCell(row, "", "right");
+
+        const wrapper = document.createElement("div");
+
+        wrapper.className = "progress-cell";
+
+        const track = document.createElement("div");
+
+        track.className = "progress-track";
+
+        const bar = document.createElement("div");
+
+        bar.className = "progress-fill " + kind;
+
+        bar.style.width = value + "%";
+
+        track.appendChild(bar);
+
+        const label = document.createElement("span");
+
+        label.className = "progress-label";
+
+        label.textContent =
+            clean(agent.pct) === ""
+                ? "—"
+                : Math.round(value) + "%";
+
+        wrapper.append(track, label);
+
+        progressCell.appendChild(wrapper);
+
+
+        body.appendChild(row);
+
+    });
+
+}
+
+
+/* =========================================
+   CONEXIÓN GOOGLE SHEETS
+========================================= */
+
+async function fetchSheet(sheetName) {
+
+    const response = await fetch(
+        API_URL +
+        "?sheet=" +
+        encodeURIComponent(sheetName) +
+        "&_=" +
+        Date.now(),
+        {
+            cache: "no-store",
+            redirect: "follow"
+        }
+    );
+
+
+    if (!response.ok) {
+
+        throw new Error(
+            "Google Sheets respondió HTTP " + response.status
+        );
+
+    }
+
+
+    const contentType =
+        response.headers.get("content-type") || "";
+
+    if (!contentType.includes("application/json")) {
+
+        throw new Error(
+            "La respuesta no es JSON. Revisa los permisos y " +
+            "la implementación de Apps Script."
+        );
+
+    }
+
+
+    const data = await response.json();
+
+    if (!Array.isArray(data)) {
+
+        throw new Error(
+            "La API no devolvió filas en el formato esperado."
+        );
+
+    }
+
+    return data;
+
+}
+
+
+/* =========================================
+   ESTADO DE CONEXIÓN
+========================================= */
+
+function setConnection(message, error = false) {
+
+    const element = $("connection");
+
+    const dot = document.createElement("i");
+
+    dot.className = "dot" + (error ? " error" : "");
+
+    element.replaceChildren(
+        dot,
+        document.createTextNode(" " + message)
+    );
+
+}
+
+
+/* =========================================
+   CARGAR TODOS LOS DATOS
+========================================= */
+
+async function loadAll() {
+
+    if (loading) return;
+
+    loading = true;
+
+    $("refresh").disabled = true;
+
+    $("refresh").textContent = "↻ Cargando...";
+
+
+    try {
+
+        const rows = await fetchSheet("X AGENTE");
+
+
+        const date =
+            rows[0] && rows[0][2]
+                ? clean(rows[0][2])
+                : "Sin fecha en la hoja";
+
+
+        const newAgents = [];
+
+
+        /*
+           La tabla de agentes comienza en el índice 7.
+           row[0] = skill
+           row[1] = agente
+           row[2] = asistencia
+           row[3] = completadas
+           row[4] = meta
+           row[5] = faltan
+           row[6] = porcentaje
+        */
+
+        for (let i = 7; i < rows.length; i++) {
+
+            const row = rows[i] || [];
+
+            if (!clean(row[1])) continue;
+
+            newAgents.push({
+
+                skill: clean(row[0]),
+
+                agent: clean(row[1]),
+
+                attendance: clean(row[2]),
+
+                completed: row[3],
+
+                goal: row[4],
+
+                pending: row[5],
+
+                pct: row[6]
+
+            });
+
+        }
+
+
+        agents = newAgents;
+
+
+        const totals = getTotals(rows);
+
+        if (totals) {
+            renderTotals(totals);
+        }
+
+
+        $("agent-date").textContent =
+            "Corte de datos: " + date;
+
+
+        renderAgents();
+
+
+        lastSuccess = new Date();
+
+
+        $("updated").textContent =
+            "Actualizado " +
+            lastSuccess.toLocaleTimeString("es-CO", {
+                hour: "2-digit",
+                minute: "2-digit"
+            });
+
+
+        setConnection("Conectado con Google Sheets");
+
+
+    } catch (error) {
+
+        console.error("Error Google Sheets:", error);
+
+
+        setConnection(
+            "No se pudo actualizar: " + clean(error.message),
+            true
+        );
+
+
+        $("updated").textContent =
+            lastSuccess
+                ? "Último dato válido: " +
+                  lastSuccess.toLocaleTimeString("es-CO")
+                : "Sin conexión";
+
+
+        if (!agents.length) {
+
+            const row = document.createElement("tr");
+
+            const cell = addCell(
+                row,
+                "No se pudieron cargar los datos. Verifica los permisos " +
+                "y el despliegue de Google Apps Script."
+            );
+
+            cell.colSpan = 7;
+
+            cell.className = "empty";
+
+            $("agent-tbody").replaceChildren(row);
+
+        }
+
+    } finally {
+
+        loading = false;
+
+        $("refresh").disabled = false;
+
+        $("refresh").textContent = "↻ Actualizar datos";
+
+    }
+
+}
+
+
+/* =========================================
+   EVENTOS
+========================================= */
+
+$("refresh").addEventListener("click", loadAll);
+
+$("search").addEventListener("input", renderAgents);
+
+$("skill").addEventListener("change", renderAgents);
+
+$("attendance").addEventListener("change", renderAgents);
+
+
+/* =========================================
+   INICIAR DASHBOARD
+========================================= */
+
+updateSeason();
+
+loadAll();
+
+
+// Actualización automática de Google Sheets
+
+setInterval(loadAll, REFRESH_MS);
+
+
+// Actualizar la decoración cuando cambia el día
+
+let currentDay = new Date().toDateString();
+
+setInterval(() => {
+
+    const today = new Date().toDateString();
+
+    if (today !== currentDay) {
+
+        currentDay = today;
+
+        updateSeason();
+
+    }
+
+}, 60000);
+
+})();
+
+</script>
+
+</body>
+</html>
