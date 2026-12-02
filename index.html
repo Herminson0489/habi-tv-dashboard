@@ -377,6 +377,62 @@ body.christmas .hero {
     color: var(--accent-light);
 }
 
+/* Editor de meta general */
+
+.goal-editor {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    position: relative;
+    z-index: 2;
+}
+
+.goal-editor input {
+    width: 100%;
+    min-width: 0;
+    height: 34px;
+    padding: 0 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #131a15;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 12px;
+    outline: none;
+}
+
+.goal-editor input:focus {
+    border-color: var(--accent);
+}
+
+.goal-editor button {
+    height: 34px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--accent);
+    color: #1b1b16;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.goal-editor button:hover {
+    background: var(--accent-light);
+}
+
+.goal-feedback {
+    min-height: 13px;
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 9px;
+    position: relative;
+    z-index: 2;
+}
+
 /* =========================
    TABLA DE AGENTES
 ========================= */
@@ -772,7 +828,6 @@ footer {
 
 </header>
 
-
 <main>
 
     <!-- HERO -->
@@ -818,14 +873,12 @@ footer {
 
     </section>
 
-
     <!-- INDICADORES -->
 
     <div class="section-heading">
         <h2>Resumen del equipo</h2>
         <p>Indicadores generales de cumplimiento</p>
     </div>
-
 
     <section class="stats">
 
@@ -845,7 +898,6 @@ footer {
 
         </article>
 
-
         <article class="stat-card">
 
             <div class="stat-header">
@@ -853,15 +905,33 @@ footer {
                 <span class="stat-icon" id="icon-goal">🌾</span>
             </div>
 
-            <div class="stat-value" id="stat-goal">—</div>
+            <div class="stat-value" id="stat-goal">10.000</div>
 
             <div class="stat-footer">
-                <span>Objetivo del periodo</span>
-                <strong>META</strong>
+                <span>Objetivo mensual</span>
+                <strong>META GENERAL</strong>
+            </div>
+
+            <div class="goal-editor">
+                <input
+                    type="number"
+                    id="team-goal-input"
+                    min="1"
+                    step="1"
+                    value="10000"
+                    aria-label="Nueva meta general del equipo"
+                >
+
+                <button type="button" id="team-goal-save">
+                    Guardar
+                </button>
+            </div>
+
+            <div class="goal-feedback" id="goal-feedback">
+                Puedes modificar la meta mensual
             </div>
 
         </article>
-
 
         <article class="stat-card">
 
@@ -880,7 +950,6 @@ footer {
         </article>
 
     </section>
-
 
     <!-- TABLA -->
 
@@ -901,7 +970,6 @@ footer {
             </span>
 
         </div>
-
 
         <!-- FILTROS -->
 
@@ -927,7 +995,6 @@ footer {
             </select>
 
         </div>
-
 
         <div class="table-wrapper">
 
@@ -959,7 +1026,6 @@ footer {
 
         </div>
 
-
         <div class="statusbar">
 
             <span class="status" id="connection">
@@ -975,7 +1041,6 @@ footer {
 
     </section>
 
-
     <footer>
 
         <span id="footer-season">HABI TV · NOVIEMBRE</span>
@@ -985,7 +1050,6 @@ footer {
     </footer>
 
 </main>
-
 
 <script>
 
@@ -998,7 +1062,7 @@ footer {
 ========================================= */
 
 const API_URL =
-"https://script.google.com/macros/s/AKfycbzSXu4ygecMtbd6jkqa5J2aa4WWohC-c5zbdDXjfWUebLNx4H8TDt0D1T2p9V0Fz3ygbw/exec";
+"https://script.google.com/macros/s/AKfycbwYYZ2uGVs8giM8PTLMf2AvtrTu9L38eyGhfkQ5-aD5d7rtbFwN754mnH5_3b-AnqiVwQ/exec";
 
 const REFRESH_MS = 5 * 60 * 1000;
 
@@ -1079,6 +1143,122 @@ function formatNumber(value) {
 
     return Math.round(number(value))
         .toLocaleString("es-CO");
+
+}
+
+
+/* =========================================
+   META GENERAL DEL EQUIPO
+========================================= */
+
+const DEFAULT_TEAM_GOAL = 10000;
+
+const TEAM_GOAL_STORAGE_KEY = "habi-tv-team-goal";
+
+let teamGoal = DEFAULT_TEAM_GOAL;
+
+
+/* Leer meta guardada en el navegador */
+
+function loadTeamGoal() {
+
+    try {
+
+        const stored = localStorage.getItem(TEAM_GOAL_STORAGE_KEY);
+
+        if (stored !== null) {
+
+            const savedGoal = Number(stored);
+
+            if (Number.isFinite(savedGoal) && savedGoal > 0) {
+                return savedGoal;
+            }
+
+        }
+
+    } catch (error) {
+
+        console.warn("No se pudo leer la meta guardada:", error);
+
+    }
+
+    return DEFAULT_TEAM_GOAL;
+
+}
+
+
+/* Guardar nueva meta general */
+
+function saveTeamGoal() {
+
+    const input = $("team-goal-input");
+
+    const newGoal = Number(input.value);
+
+    if (!Number.isFinite(newGoal) || newGoal <= 0) {
+
+        $("goal-feedback").textContent =
+            "Ingresa una meta válida mayor que cero.";
+
+        return;
+
+    }
+
+    teamGoal = newGoal;
+
+    try {
+
+        localStorage.setItem(
+            TEAM_GOAL_STORAGE_KEY,
+            String(teamGoal)
+        );
+
+        $("goal-feedback").textContent =
+            "Meta guardada correctamente.";
+
+    } catch (error) {
+
+        console.warn("No se pudo guardar la meta:", error);
+
+        $("goal-feedback").textContent =
+            "Meta aplicada, pero no se pudo guardar en este navegador.";
+
+    }
+
+    renderTeamTotals();
+
+}
+
+
+/* Calcular indicadores generales con todos los agentes */
+
+function renderTeamTotals() {
+
+    const completed = agents.reduce((total, agent) => {
+
+        return total + number(agent.completed);
+
+    }, 0);
+
+
+    const pending = Math.max(teamGoal - completed, 0);
+
+    const progress = teamGoal > 0
+        ? (completed / teamGoal) * 100
+        : 0;
+
+
+    $("stat-completed").textContent =
+        formatNumber(completed);
+
+    $("stat-goal").textContent =
+        formatNumber(teamGoal);
+
+    $("stat-pending").textContent =
+        formatNumber(pending);
+
+    $("stat-progress-label").textContent =
+        Math.round(progress) + "%";
 
 }
 
@@ -1342,71 +1522,6 @@ function addCell(row, value, className = "") {
 
 
 /* =========================================
-   LECTURA DE TOTALES
-========================================= */
-
-function getTotals(rows) {
-
-    let index = -1;
-
-    for (let i = 0; i < rows.length; i++) {
-
-        if (
-            (rows[i] || []).some(
-                value => clean(value).toUpperCase() === "LLEVAMOS"
-            )
-        ) {
-
-            index = i;
-            break;
-
-        }
-
-    }
-
-    if (index < 0 || !rows[index + 1]) {
-        return null;
-    }
-
-    const row = rows[index + 1];
-
-    return {
-        completed: row[0],
-        goal: row[1],
-        pending: row[2]
-    };
-
-}
-
-
-/* =========================================
-   ACTUALIZAR INDICADORES
-========================================= */
-
-function renderTotals(data) {
-
-    $("stat-completed").textContent =
-        formatNumber(data.completed);
-
-    $("stat-goal").textContent =
-        formatNumber(data.goal);
-
-    $("stat-pending").textContent =
-        formatNumber(data.pending);
-
-    const goal = number(data.goal);
-
-    const progress = goal > 0
-        ? Math.min(100, number(data.completed) / goal * 100)
-        : 0;
-
-    $("stat-progress-label").textContent =
-        Math.round(progress) + "%";
-
-}
-
-
-/* =========================================
    FILTRAR Y MOSTRAR AGENTES
 ========================================= */
 
@@ -1518,7 +1633,7 @@ function renderAgents() {
         attendanceCell.appendChild(attendanceBadge);
 
 
-        // Indicadores
+        // Indicadores individuales
 
         addCell(row, formatNumber(agent.completed), "right");
 
@@ -1527,7 +1642,7 @@ function renderAgents() {
         addCell(row, formatNumber(agent.pending), "right");
 
 
-        // Porcentaje
+        // Porcentaje individual
 
         const value = percentage(agent.pct);
 
@@ -1685,7 +1800,7 @@ async function loadAll() {
            row[1] = agente
            row[2] = asistencia
            row[3] = completadas
-           row[4] = meta
+           row[4] = meta individual
            row[5] = faltan
            row[6] = porcentaje
         */
@@ -1720,11 +1835,10 @@ async function loadAll() {
         agents = newAgents;
 
 
-        const totals = getTotals(rows);
+        // Los totales generales se calculan con todos los agentes.
+        // No dependen de una fila llamada "LLEVAMOS".
 
-        if (totals) {
-            renderTotals(totals);
-        }
+        renderTeamTotals();
 
 
         $("agent-date").textContent =
@@ -1809,12 +1923,28 @@ $("skill").addEventListener("change", renderAgents);
 
 $("attendance").addEventListener("change", renderAgents);
 
+$("team-goal-save").addEventListener("click", saveTeamGoal);
+
+$("team-goal-input").addEventListener("keydown", event => {
+
+    if (event.key === "Enter") {
+        saveTeamGoal();
+    }
+
+});
+
 
 /* =========================================
    INICIAR DASHBOARD
 ========================================= */
 
+teamGoal = loadTeamGoal();
+
+$("team-goal-input").value = teamGoal;
+
 updateSeason();
+
+renderTeamTotals();
 
 loadAll();
 
